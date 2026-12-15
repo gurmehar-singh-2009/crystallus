@@ -1,6 +1,11 @@
+j.tsx
 koalio-single.png
 koalio.png
 level1.tmx
+level2.tmx
+level3.tmx
+test.tiled-project
+test.tiled-session
 tileSet.png
 ui/font-list.fnt
 ui/font-subtitle.fnt

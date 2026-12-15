@@ -36,7 +36,7 @@ public class Main extends InputAdapter implements ApplicationListener {
         static float HEIGHT;
         static float MAX_VELOCITY = 10f;
         static float JUMP_VELOCITY = 40f;
-        static float DAMPING = 0.87f;
+        static float DAMPING = 0.5f;
 
         enum State {
             Standing, Walking, Jumping
