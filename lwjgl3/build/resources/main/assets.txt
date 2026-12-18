@@ -1,3 +1,19 @@
+BGM/BGM_Chap1_Main_Loop.wav
+SoundEffect/SFX_Ene_Sniper_Shoot (1).wav
+SoundEffect/SFX_SPC_Shotgunman_Attack.wav
+Spite_And_Textures/Chapter00/Tilesets/Ch0_Training_tileset01.png
+Spite_And_Textures/Mari/mari.png
+Spite_And_Textures/Mari/mari02.png
+Spite_And_Textures/Mari/mari_failed.png
+Spite_And_Textures/Mari/mari_launchHook.png
+Spite_And_Textures/Mari/mari_running02.png
+Spite_And_Textures/Mari/mari_still02.png
+Spite_And_Textures/Mari/mari_walking .png
+Spite_And_Textures/Mari/mari_walking02.png
+Spite_And_Textures/Mari/unusedSprite/mari_pistol.pxo
+Spite_And_Textures/Mari/unusedSprite/mari_running.png
+Spite_And_Textures/Mari/unusedSprite/mari_still.png
+Spite_And_Textures/Mari/unusedSprite/mari_walking .png.pxo
 j.tsx
 koalio-single.png
 koalio.png

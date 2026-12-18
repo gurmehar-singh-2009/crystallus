@@ -1,11 +1,9 @@
 package com.crystallus.entity;
 
-public class Player extends Entity {
-    public void setHealth(int health) throws IllegalArgumentException {
-        if (health < 0 || health > 4) {
-            throw new IllegalArgumentException("Invalid argument passed to `setHealth`.");
-        }
+import com.badlogic.gdx.physics.box2d.Body;
 
-        this.health = health;
+public class Player extends Entity {
+    public Player(Body body) {
+        super(body);
     }
 }
