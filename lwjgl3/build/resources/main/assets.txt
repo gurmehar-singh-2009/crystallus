@@ -14,6 +14,9 @@ Spite_And_Textures/Mari/unusedSprite/mari_pistol.pxo
 Spite_And_Textures/Mari/unusedSprite/mari_running.png
 Spite_And_Textures/Mari/unusedSprite/mari_still.png
 Spite_And_Textures/Mari/unusedSprite/mari_walking .png.pxo
+hs_err_pid42948.log
+hs_err_pid45764.log
+hs_err_pid5364.log
 j.tsx
 koalio-single.png
 koalio.png
