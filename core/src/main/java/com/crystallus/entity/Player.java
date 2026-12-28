@@ -1,12 +1,17 @@
 package com.crystallus.entity;
 
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Animation;
+import com.badlogic.gdx.graphics.g2d.Batch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.*;
 import com.crystallus.Hook;
 
 public class Player extends Entity {
-    private float maxSpeed = 16f;
+    private float maxHorizontalSpeed = 16f;
+    private float hookSpeed = 18f;
     private float accelerationGround = 128f;
     private float decelerationGround = 176f;
     private float accelerationAir = 72f;
@@ -14,6 +19,12 @@ public class Player extends Entity {
     private float JUMP_SPEED = 26f;
     private int groundContacts;
     private Hook hook;
+
+    private Animation<TextureRegion> running;
+    private Animation<TextureRegion> idle;
+    private float stateTime = 0f;
+    private int currentState = 0;
+    private float facingDirection = 1;
 
     public Player(World world) {
         PolygonShape upperShape = new PolygonShape();
@@ -55,13 +66,30 @@ public class Player extends Entity {
         groundContacts = 0;
 
         hook = new Hook(this, world);
+
+        Texture idleTexture = new Texture("Spite_And_Textures/Mari/mari_still02.png");
+        TextureRegion[] idleRegions = TextureRegion.split(idleTexture, 14, 32)[0];
+        idle = new Animation<TextureRegion>(0.08f, idleRegions);
+        idle.setPlayMode(Animation.PlayMode.LOOP);
+
+        Texture runningTexture = new Texture("Spite_And_Textures/Mari/mari_running02.png");
+        TextureRegion[] runningRegions = TextureRegion.split(runningTexture, 22, 32)[0];
+        running = new Animation<TextureRegion>(0.04f, runningRegions);
+        running.setPlayMode(Animation.PlayMode.LOOP);
     }
 
     public void handleHorizontalMovement(float input, float deltaTime) {
         Vector2 velocity = body.getLinearVelocity();
         boolean grounded = groundContacts > 0;
 
-        float targetVelocityX = input * maxSpeed;
+        if (hook.isHooked() && !grounded) {
+            if (input != 0f) {
+                body.applyLinearImpulse(input * body.getMass() * hookSpeed * deltaTime, 0f, body.getWorldCenter().x, body.getWorldCenter().y, true);
+            }
+            return;
+        }
+
+        float targetVelocityX = input * maxHorizontalSpeed;
         float chosenAcceleration = getChosenAcceleration(input, grounded, velocity);
         float maxDeltaVelocity = chosenAcceleration * deltaTime;
         float deltaVelocity = MathUtils.clamp(targetVelocityX - velocity.x, -maxDeltaVelocity, maxDeltaVelocity);
@@ -116,5 +144,48 @@ public class Player extends Entity {
 
     public void fireHook(Vector2 dir) {
         hook.fire(dir);
+    }
+
+    public void update(float deltaTime) {
+        boolean stateChange = false;
+
+        if (Math.abs(body.getLinearVelocity().x) < 0.01f) {
+            stateChange = currentState != 0;
+            currentState = 0;
+        } else {
+            stateChange = currentState != 1;
+            currentState = 1;
+        }
+
+        if (stateChange) {
+            stateTime = 0f;
+        } else {
+            stateTime += deltaTime;
+        }
+
+        if(body.getLinearVelocity().x > 0.01f) {
+            facingDirection = 1f;
+        } else if(body.getLinearVelocity().x < -0.01f) {
+            facingDirection = -1f;
+        }
+    }
+
+    public void render(Batch batch) {
+        TextureRegion frame;
+        float drawWidth;
+        float drawHeight;
+        if (currentState == 0) {
+            frame = idle.getKeyFrame(stateTime, true);
+            drawWidth = 14f / 16f;
+            drawHeight = 32f / 16f;
+        } else {
+            frame = running.getKeyFrame(stateTime, true);
+            drawWidth = 22f / 16f;
+            drawHeight = 32f / 16f;
+        }
+        float x = body.getPosition().x - drawWidth * 0.5f;
+        float y = body.getPosition().y - drawHeight * 0.5f;
+
+        batch.draw(frame, x + (facingDirection == -1 ? drawWidth : 0), y, drawWidth * facingDirection, drawHeight);
     }
 }

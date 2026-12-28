@@ -29,9 +29,6 @@ public class Main extends InputAdapter implements ApplicationListener {
 
     private TiledMap map;
     private OrthogonalTiledMapRenderer mapRenderer;
-
-    private Animation<TextureRegion> stand;
-
     private Box2DDebugRenderer debugRenderer;
 
     @Override
@@ -49,12 +46,7 @@ public class Main extends InputAdapter implements ApplicationListener {
         loadCollisions(map);
         mapRenderer = new OrthogonalTiledMapRenderer(map, 1f / 16f);
 
-
-        Texture mariTexture = new Texture("Spite_And_Textures/Mari/mari02.png");
-        TextureRegion[] regions = TextureRegion.split(mariTexture, 18, 34)[0];
-        stand = new Animation<TextureRegion>(0, regions[0]);
-
-
+        //map.getLayers().get("background").setParallaxX(0.3f);
 
         world.setContactListener(new ContactListener() {
             @Override
@@ -171,12 +163,15 @@ public class Main extends InputAdapter implements ApplicationListener {
         camera.update();
         mapRenderer.setView(camera);
 
+        if(Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
+            Vector2 mousePos = new Vector2();
+            mousePos.set(Gdx.input.getX(), Gdx.input.getY());
+            viewport.unproject(mousePos);
 
-        Vector2 mousePos = new Vector2();
-        mousePos.set(Gdx.input.getX(), Gdx.input.getY());
-        viewport.unproject(mousePos);
+            player.fireHook(mousePos.sub(player.getBody().getTransform().getPosition()).nor());
+        }
 
-        player.fireHook(mousePos.sub(player.getBody().getTransform().getPosition()).nor());
+        player.update(deltaTime);
     }
 
     @Override
@@ -187,15 +182,14 @@ public class Main extends InputAdapter implements ApplicationListener {
 
         mapRenderer.render();
 
-//        TextureRegion frame = null;
-//        frame = stand.getKeyFrame(0);
-//        Batch batch = mapRenderer.getBatch();
-//
-//        batch.begin();
-//        batch.draw(frame, player.getBody().getPosition().x - 0.5f, player.getBody().getPosition().y - 1f, 1, 2);
-//        batch.end();
-
         debugRenderer.render(world, camera.combined);
+
+        Batch batch = mapRenderer.getBatch();
+        batch.begin();
+
+        player.render(batch);
+
+        batch.end();
     }
 
     @Override

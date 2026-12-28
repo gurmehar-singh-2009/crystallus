@@ -1,7 +1,17 @@
 BGM/BGM_Chap1_Main_Loop.wav
 SoundEffect/SFX_Ene_Sniper_Shoot (1).wav
 SoundEffect/SFX_SPC_Shotgunman_Attack.wav
+Spite_And_Textures/AI_Tilesets/tileset00.png
+Spite_And_Textures/AI_Tilesets/tileset01.png
+Spite_And_Textures/AI_Tilesets/tileset02.png
+Spite_And_Textures/AI_Tilesets/tileset03.png
+Spite_And_Textures/AI_Tilesets/tileset_grass_02_8x8.png
+Spite_And_Textures/AI_Tilesets/tileset_grass_8x8.png
+Spite_And_Textures/AI_Tilesets/tileset_whiteBrick_02_8x8.png
+Spite_And_Textures/AI_Tilesets/tileset_whiteBrick_8x8.png
 Spite_And_Textures/Chapter00/Tilesets/Ch0_Training_tileset01.png
+Spite_And_Textures/Chapter00/Tilesets/Ch0_metal_tileset01.png
+Spite_And_Textures/Chapter00/Tilesets/tileset_temp.png
 Spite_And_Textures/Mari/mari.png
 Spite_And_Textures/Mari/mari02.png
 Spite_And_Textures/Mari/mari_failed.png
@@ -14,9 +24,25 @@ Spite_And_Textures/Mari/unusedSprite/mari_pistol.pxo
 Spite_And_Textures/Mari/unusedSprite/mari_running.png
 Spite_And_Textures/Mari/unusedSprite/mari_still.png
 Spite_And_Textures/Mari/unusedSprite/mari_walking .png.pxo
+Spite_And_Textures/Tilesets/brick1.png
+Spite_And_Textures/Tilesets/brick2.png
+Spite_And_Textures/Tilesets/dirt.png
+Spite_And_Textures/Tilesets/grass_lands.png
+Spite_And_Textures/Tilesets/metal.png
+Spite_And_Textures/Tilesets/rock.png
+Spite_And_Textures/Tilesets/rust_metal.png
+Spite_And_Textures/Tilesets/snow_ground.png
+Spite_And_Textures/UI/cursor_UI.png
+Spite_And_Textures/UI/general_UI.png
+Spite_And_Textures/UI/health_bar_hidden.png
+Spite_And_Textures/UI/health_bar_shown.png
+Spite_And_Textures/UI/player_cursor.png
+hs_err_pid22008.log
+hs_err_pid28108.log
 hs_err_pid42948.log
 hs_err_pid45764.log
 hs_err_pid5364.log
+hs_err_pid9592.log
 j.tsx
 koalio-single.png
 koalio.png
